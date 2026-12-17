@@ -1,0 +1,31 @@
+﻿<Window xmlns:igDP="http://infragistics.com/DataPresenter"  x:Class="XamDataGrid_Disable_Resize_Fields_CS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDataGrid_Disable_Resize_Fields_CS"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <igDP:XamDataGrid DataSource="{Binding}">
+            <igDP:XamDataGrid.FieldLayoutSettings>
+                <igDP:FieldLayoutSettings AutoGenerateFields="False" />
+            </igDP:XamDataGrid.FieldLayoutSettings>
+            <igDP:XamDataGrid.FieldSettings>
+                <!--列のリサイズを抑止-->
+                <igDP:FieldSettings AllowResize="False" />
+            </igDP:XamDataGrid.FieldSettings>
+            <igDP:XamDataGrid.FieldLayouts>
+                <igDP:FieldLayout>
+                    <igDP:FieldLayout.Fields>
+                        <igDP:Field Name="Id" Label="Id" />
+                        <!--AllowResize を列単位で制御することも可能-->
+                        <!--<igDP:Field Name="Id" Label="Id" AllowResize="False" />-->
+                        <igDP:Field Name="Name" Label="名前" />
+                        <igDP:Field Name="RegisteredDate" Label="登録日" />
+                    </igDP:FieldLayout.Fields>
+                </igDP:FieldLayout>
+            </igDP:XamDataGrid.FieldLayouts>
+        </igDP:XamDataGrid>
+    </Grid>
+</Window>
